@@ -1,3 +1,10 @@
 name: "CodeQL Advanced"
 on:
   workflow_dispatch
+jobs:
+  analyze:
+    name: Analyze 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Hello
+        run: echo "Hello"
