@@ -1,0 +1,20 @@
+name: Test Workflow Run Listener
+
+on:
+  workflow_run:
+    workflows:
+      - "CodeQL Advanced"
+    types:
+      - completed
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print workflow details
+        run: |
+          echo "workflow_run event received"
+          echo "Workflow Name: ${{ github.event.workflow.name }}"
+          echo "Conclusion: ${{ github.event.workflow_run.conclusion }}"
+          echo "Repository: ${{ github.event.workflow_run.repository.full_name }}"
